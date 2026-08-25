@@ -1,6 +1,6 @@
 {
-  "name": "Elapsed — Time Since",
-  "short_name": "Elapsed",
+  "name": "Countdown — Time Since",
+  "short_name": "Countdown",
   "description": "A minimal glowing timer that tracks time elapsed, with a tap-to-reveal full breakdown of days, hours, minutes and seconds.",
   "start_url": "./index.html",
   "scope": "./",
