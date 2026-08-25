@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Elapsed</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --white: #f9f9f7;
+    --dim: rgba(249,249,247,0.42);
+    --dim-2: rgba(249,249,247,0.26);
+    --glow-a: rgba(255,255,255,0.95);
+    --glow-b: rgba(255,255,255,0.55);
+    --glow-c: rgba(255,255,255,0.28);
+    --glow-d: rgba(255,255,255,0.12);
+    --font-display: "Space Grotesk", ui-monospace, "SF Mono", "Menlo", monospace;
+    --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body{
+    width:100%;
+    height:100%;
+    background:#000000;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+
+  body{
+    font-family: var(--font-label);
+    color: var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100dvh;
+    width:100vw;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+
+  #app{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  #row{
+    display:flex;
+    flex-wrap: nowrap;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding: 0 clamp(10px, 4vw, 40px);
+  }
+
+  .stat{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: clamp(6px, 1.6vw, 12px);
+    flex: 1 1 0;
+    min-width: 0;
+    position:relative;
+  }
+
+  .num{
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 8.4vw, 4.6rem);
+    letter-spacing: -0.01em;
+    color: var(--white);
+    line-height: 1;
+    text-shadow:
+      0 0 2px var(--glow-a),
+      0 0 8px var(--glow-b),
+      0 0 22px var(--glow-c),
+      0 0 52px var(--glow-d);
+    white-space: nowrap;
+  }
+
+  .label{
+    font-family: var(--font-label);
+    font-size: clamp(7px, 1.8vw, 11px);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  #total-wrap{
+    position:absolute;
+    bottom: clamp(28px, 7vh, 64px);
+    left:0;
+    right:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: clamp(14px, 2.6vh, 22px);
+  }
+
+  #total-divider{
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255,255,255,0.22) 50%,
+      transparent
+    );
+  }
+
+  #total-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap: clamp(18px, 4vw, 40px);
+    padding: 0 clamp(10px, 4vw, 40px);
+  }
+
+  .mini-stat{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 5px;
+  }
+
+  .mini-num{
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    font-size: clamp(9px, 2.2vw, 12px);
+    letter-spacing: 0.01em;
+    color: var(--dim);
+    text-shadow:
+      0 0 4px rgba(255,255,255,0.4),
+      0 0 14px rgba(255,255,255,0.18);
+    white-space: nowrap;
+  }
+
+  .mini-label{
+    font-family: var(--font-label);
+    font-size: 6px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--dim-2);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="row">
+    <div class="stat">
+      <div class="num" id="d-days">0</div>
+      <div class="label">Days</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="d-hours">00</div>
+      <div class="label">Hours</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="d-mins">00</div>
+      <div class="label">Minutes</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="d-secs">00</div>
+      <div class="label">Seconds</div>
+    </div>
+  </div>
+  <div id="total-wrap">
+    <div id="total-divider"></div>
+    <div id="total-row">
+      <div class="mini-stat">
+        <div class="mini-num" id="t-hours">0</div>
+        <div class="mini-label">Total Hrs</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-num" id="t-mins">0</div>
+        <div class="mini-label">Total Min</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-num" id="t-secs">0</div>
+        <div class="mini-label">Total Sec</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Fixed anchor date — edit this to change the start point.
+  var START_DATE = new Date(2023, 11, 1, 0, 0, 0); // 1 December 2023, 00:00 local time
+  var startTime = START_DATE.getTime();
+
+  function pad(n){
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function tick(){
+    var elapsedMs = Date.now() - startTime;
+    if(elapsedMs < 0) elapsedMs = 0;
+
+    var totalSeconds = Math.floor(elapsedMs / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var mins = Math.floor((totalSeconds % 3600) / 60);
+    var secs = totalSeconds % 60;
+
+    document.getElementById("d-days").textContent = days;
+    document.getElementById("d-hours").textContent = pad(hours);
+    document.getElementById("d-mins").textContent = pad(mins);
+    document.getElementById("d-secs").textContent = pad(secs);
+
+    var totalHours = Math.floor(totalSeconds / 3600);
+    var totalMinutes = Math.floor(totalSeconds / 60);
+    document.getElementById("t-hours").textContent = totalHours.toLocaleString();
+    document.getElementById("t-mins").textContent = totalMinutes.toLocaleString();
+    document.getElementById("t-secs").textContent = totalSeconds.toLocaleString();
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Service worker ---------- */
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+
+  /* Prevent pinch-zoom / double-tap zoom for an app-like feel */
+  document.addEventListener("touchmove", function(e){
+    if(e.scale !== 1){ e.preventDefault(); }
+  }, { passive:false });
+
+  var lastTouchEnd = 0;
+  document.addEventListener("touchend", function(e){
+    var now = Date.now();
+    if(now - lastTouchEnd <= 300){ e.preventDefault(); }
+    lastTouchEnd = now;
+  }, false);
+
+})();
+</script>
+
+</body>
+</html>
