@@ -77,8 +77,8 @@ npx serve .
 
 Want a personalized version of this countdown made for you (your own date, your own theme, your own message)? Reach out and I'll set it up for you:
 
-- 📧 Email: **[your-email@example.com]**
-- 💻 GitHub: **[@your-github-username](https://github.com/your-github-username)**
+- 📧 Email: **[truelineofficail@gmail.com]**
+- 💻 GitHub: **[@Harsh Rajput](https://github.com/truelineofficail-hub)**
 
 *(Replace the placeholders above with your actual email and GitHub link.)*
 
